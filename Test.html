@@ -96,10 +96,49 @@
 			100% { opacity: 1; transform: translateY(0) scale(1); }
 		}
 
-		/* Contenedor del juego Bubble Shooter más abajo del chat */
+		/* Fila de widgets (Radio HTML y RevolverMaps) arriba del juego */
+		.widgets-row {
+			position: relative;
+			margin: 740px auto 20px auto;
+			width: 820px;
+			max-width: 95vw;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			align-items: center;
+			gap: 16px;
+			z-index: 20;
+			box-sizing: border-box;
+		}
+
+		.radio-box,
+		.revolver-box {
+			background: rgba(15, 0, 0, 0.85);
+			border: 1px solid rgba(255, 0, 17, 0.35);
+			border-radius: 14px;
+			padding: 12px;
+			box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 0, 17, 0.25);
+			box-sizing: border-box;
+		}
+
+		.radio-box {
+			width: 600px;
+			max-width: 100%;
+			min-height: 220px;
+		}
+
+		.revolver-box {
+			width: 190px;
+			min-height: 190px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		/* Contenedor del juego Bubble Shooter debajo de los widgets */
 		.game-section {
 			position: relative;
-			margin: 740px auto 30px auto;
+			margin: 0 auto 30px auto;
 			width: 820px;
 			max-width: 95vw;
 			padding: 16px;
@@ -198,7 +237,7 @@
 				top: calc(70px + 55vw - 22px);
 				right: 5%;
 			}
-			.game-section {
+			.widgets-row {
 				margin-top: calc(170px + 55vw);
 			}
 			.game-section iframe {
@@ -214,6 +253,15 @@
 	<div class="logo-tabs">
 		<div class="logo-text">
 			<span>N</span><span>E</span><span>S</span><span>T</span>
+		</div>
+	</div>
+
+	<div class="widgets-row">
+		<div class="radio-box" id="radio-jgxyim8ouy">
+			<!-- Coloca aquí el código HTML/iframe del reproductor jgxyim8ouy -->
+		</div>
+		<div class="revolver-box" id="revolvermaps-5twqfltsc49-m">
+			<!-- Coloca aquí el script oficial de RevolverMaps para 5twqfltsc49-m -->
 		</div>
 	</div>
 
