@@ -4,7 +4,7 @@ var timePrefs = {
             "hour": [0, 23],
             "background": "./index_files/navidad.png", /* todo el dia */
             "clock": true,
-            "clock_position": ["128px", "", "", "24px"] /* TRBL */
+            "clock_position": ["128px", "24px", "", ""] /* TRBL */
         }
     ]
 };
