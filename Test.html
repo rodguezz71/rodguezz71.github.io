@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Legion Radio & Bubble Shooter</title>
+  <title>Legion Radior</title>
   <style>
     html, body {
       margin: 0;
@@ -29,93 +29,12 @@
       box-sizing: border-box;
     }
 
-    /* Reproductor Legion Radio */
-    .radio-player {
-      width: 600px;
-      max-width: 95vw;
-      background: rgba(12, 12, 18, 0.85);
-      backdrop-filter: blur(8px);
-      border-radius: 16px;
-      padding: 16px 22px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+    .radio-box {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      box-sizing: border-box;
-    }
-
-    .radio-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .play-btn {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, #ff1e38, #b80016);
-      color: #ffffff;
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 15px rgba(255, 30, 56, 0.5);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .play-btn:hover {
-      transform: scale(1.06);
-      box-shadow: 0 6px 20px rgba(255, 30, 56, 0.75);
-    }
-
-    .radio-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .radio-title {
-      font-size: 17px;
-      font-weight: bold;
-      letter-spacing: 0.5px;
-    }
-
-    .radio-status {
-      font-size: 12px;
-      color: #cccccc;
-      display: flex;
       align-items: center;
-      gap: 6px;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #666666;
-      display: inline-block;
-    }
-
-    .live-dot.active {
-      background: #00ff66;
-      box-shadow: 0 0 8px #00ff66;
-    }
-
-    .radio-volume {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .radio-volume input[type="range"] {
-      width: 100px;
-      accent-color: #ff1e38;
-      cursor: pointer;
+      width: 100%;
+      max-width: 480px;
     }
 
     /* Juego Bubble Shooter */
@@ -142,10 +61,6 @@
       .frame-wrapper {
         padding-top: 750px;
       }
-      .radio-player {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
       .game-container iframe {
         height: 450px;
       }
@@ -154,25 +69,624 @@
 </head>
 <body>
   <div class="frame-wrapper">
-    <!-- Reproductor HTML5 conectado directo al stream -->
-    <div class="radio-player">
-      <div class="radio-left">
-        <button class="play-btn" id="playBtn" title="Play / Pausa">&#9658;</button>
-        <div class="radio-info">
-          <div class="radio-title">LEGION RADIO</div>
-          <div class="radio-status">
-            <span class="live-dot" id="liveDot"></span>
-            <span id="statusText">Listo para reproducir</span>
+    <div class="radio-box">
+      <iframe 
+        width="100%" 
+        height="540" 
+        style="max-width: 460px; border: none; border-radius: 24px; overflow: hidden; background: transparent;" 
+        scrolling="no"
+        srcdoc='
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    height: 540px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    user-select: none;
+  }
+
+  .widget-container {
+    position: relative;
+    width: 100%;
+    height: 524px;
+    border-radius: 22px;
+    background: #0d0f15;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .playing .widget-container {
+    border-color: rgba(244, 63, 94, 0.65);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.85),
+                0 0 36px rgba(225, 29, 72, 0.35);
+  }
+
+  /* ================= SECCIÓN SUPERIOR: IMAGEN CON EFECTOS ================= */
+  .hero-section {
+    position: relative;
+    width: 100%;
+    height: 404px;
+    overflow: hidden;
+    background: #0b0d12;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease, filter 0.4s ease;
+    transform-origin: center center;
+  }
+
+  /* Movimiento continuo y pulso al ritmo al reproducir */
+  .playing .hero-img {
+    animation: heroBeat 2.2s infinite ease-in-out, heroFloat 7s infinite ease-in-out;
+    filter: contrast(1.06) saturate(1.14) brightness(1.03);
+  }
+
+  @keyframes heroBeat {
+    0%, 100% { scale: 1.02; }
+    50% { scale: 1.065; }
+  }
+
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-3px) rotate(0.4deg); }
+    66% { transform: translateY(2px) rotate(-0.4deg); }
+  }
+
+  /* Halo rojo pulsante sobre la imagen */
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(244, 63, 94, 0.25), transparent 65%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .playing .hero-glow {
+    opacity: 1;
+    animation: glowPulse 1.8s infinite ease-in-out;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 0.95; }
+  }
+
+  /* Destello diagonal periódico sobre la imagen */
+  .hero-sheen {
+    position: absolute;
+    top: -50%;
+    left: -90%;
+    width: 55%;
+    height: 200%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.14),
+      transparent
+    );
+    transform: rotate(25deg);
+    pointer-events: none;
+  }
+
+  .playing .hero-sheen {
+    animation: sheenSweep 4.5s infinite ease-in-out;
+  }
+
+  @keyframes sheenSweep {
+    0% { left: -90%; }
+    45%, 100% { left: 150%; }
+  }
+
+  /* Degradado inferior para fundir la imagen con el reproductor */
+  .hero-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 45px;
+    background: linear-gradient(to bottom, transparent, #13161f);
+    pointer-events: none;
+  }
+
+  /* ================= SECCIÓN INFERIOR: REPRODUCTOR ================= */
+  .player-bar {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    background: radial-gradient(circle at 12% 50%, rgba(225, 29, 72, 0.22), transparent 48%),
+                linear-gradient(180deg, #161923 0%, #0f1118 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px 0 14px;
+    gap: 10px;
+    z-index: 3;
+  }
+
+  .left-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .mini-avatar-wrap {
+    position: relative;
+    width: 66px;
+    height: 66px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mini-ring {
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #e11d48, #fb7185, #facc15, #e11d48);
+    opacity: 0.3;
+    filter: blur(2px);
+  }
+
+  .playing .mini-ring {
+    opacity: 1;
+    animation: spinRing 3s linear infinite;
+  }
+
+  @keyframes spinRing {
+    to { transform: rotate(360deg); }
+  }
+
+  .mini-avatar {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    z-index: 2;
+  }
+
+  .playing .mini-avatar {
+    animation: spinRing 20s linear infinite;
+  }
+
+  .station-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .status-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #cbd5e1;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #64748b;
+    flex-shrink: 0;
+  }
+
+  .playing .status-dot {
+    background-color: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+    animation: dotBlink 1.2s infinite ease-in-out;
+  }
+
+  .playing .status-label {
+    color: #4ade80;
+  }
+
+  @keyframes dotBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.82); }
+  }
+
+  .station-title {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: linear-gradient(90deg, #ffffff 0%, #fda4af 50%, #ffffff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .playing .station-title {
+    animation: titleSweep 3.2s linear infinite;
+  }
+
+  @keyframes titleSweep {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .station-sub {
+    font-size: 11px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Controles derechos */
+  .right-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .meter-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eq-box {
+    width: 86px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 7px;
+  }
+
+  .eq-bar {
+    width: 3px;
+    height: 5px;
+    border-radius: 999px;
+    background: linear-gradient(to top, #e11d48, #fb7185, #fde047);
+    opacity: 0.45;
+  }
+
+  .playing .eq-bar {
+    opacity: 1;
+    animation: eqWave 0.72s infinite ease-in-out alternate;
+  }
+
+  .playing .eq-bar:nth-child(1) { animation-duration: 0.54s; animation-delay: 0.05s; }
+  .playing .eq-bar:nth-child(2) { animation-duration: 0.70s; animation-delay: 0.16s; }
+  .playing .eq-bar:nth-child(3) { animation-duration: 0.48s; animation-delay: 0.28s; }
+  .playing .eq-bar:nth-child(4) { animation-duration: 0.84s; animation-delay: 0.11s; }
+  .playing .eq-bar:nth-child(5) { animation-duration: 0.62s; animation-delay: 0.22s; }
+  .playing .eq-bar:nth-child(6) { animation-duration: 0.90s; animation-delay: 0.03s; }
+  .playing .eq-bar:nth-child(7) { animation-duration: 0.58s; animation-delay: 0.19s; }
+  .playing .eq-bar:nth-child(8) { animation-duration: 0.76s; animation-delay: 0.14s; }
+
+  @keyframes eqWave {
+    0%   { height: 4px; }
+    50%  { height: 14px; }
+    100% { height: 20px; }
+  }
+
+  .vol-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mute-btn {
+    background: none;
+    border: none;
+    color: #cbd5e1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mute-btn:hover {
+    color: #ffffff;
+  }
+
+  .mute-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 68px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e11d48 var(--vol, 80%), rgba(255, 255, 255, 0.22) var(--vol, 80%));
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+  }
+
+  /* Botón Play */
+  .play-holder {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wave-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(244, 63, 94, 0.75);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .playing .wave-ring {
+    animation: wavePulse 1.9s infinite cubic-bezier(0.24, 0, 0.38, 1);
+  }
+
+  .playing .wave-ring:nth-child(2) {
+    animation-delay: 0.95s;
+  }
+
+  @keyframes wavePulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+
+  .play-circle {
+    position: relative;
+    z-index: 2;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fb7185 0%, #e11d48 55%, #be123c 100%);
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(225, 29, 72, 0.5);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    overflow: hidden;
+  }
+
+  .play-circle:hover {
+    transform: scale(1.07);
+    box-shadow: 0 8px 26px rgba(244, 63, 94, 0.75);
+  }
+
+  .play-circle:active {
+    transform: scale(0.94);
+  }
+
+  .play-circle svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+
+  .click-wave {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    transform: scale(0);
+    animation: clickExpand 0.55s linear;
+    pointer-events: none;
+  }
+
+  @keyframes clickExpand {
+    to { transform: scale(2.6); opacity: 0; }
+  }
+</style>
+</head>
+<body id="playerBody">
+
+  <div class="widget-container">
+    <!-- Imagen principal arriba -->
+    <div class="hero-section">
+      <img class="hero-img" src="https://xatimg.com/image/22X5b81kbXt2.jpg" alt="LEGION RADIO">
+      <div class="hero-glow"></div>
+      <div class="hero-sheen"></div>
+      <div class="hero-fade"></div>
+    </div>
+
+    <!-- Barra del reproductor abajo -->
+    <div class="player-bar">
+      <div class="left-group">
+        <div class="mini-avatar-wrap">
+          <div class="mini-ring"></div>
+          <img class="mini-avatar" src="https://xatimg.com/image/22X5b81kbXt2.jpg" alt="Legion Radio Mini">
+        </div>
+
+        <div class="station-info">
+          <div class="status-line">
+            <span class="status-dot"></span>
+            <span class="status-label" id="statusLabel">ON AIR • LISTO</span>
           </div>
+          <div class="station-title">LEGION RADIO</div>
+          <div class="station-sub">Señal Digital HD en Vivo</div>
         </div>
       </div>
 
-      <div class="radio-volume">
-        <span>&#128266;</span>
-        <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.8">
-      </div>
+      <div class="right-group">
+        <div class="meter-stack">
+          <div class="eq-box" aria-hidden="true">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+          </div>
 
-      <audio id="radioAudio" preload="none" src="https://mx.hdaudiostreaming.com/legionradio/stream"></audio>
+          <div class="vol-row">
+            <button class="mute-btn" id="muteBtn" title="Silenciar / Activar sonido">
+              <svg id="volIcon" viewBox="0 0 24 24">
+                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+              </svg>
+              <svg id="muteIcon" viewBox="0 0 24 24" style="display:none;">
+                <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+              </svg>
+            </button>
+            <input type="range" id="volSlider" min="0" max="1" step="0.02" value="0.8">
+          </div>
+        </div>
+
+        <div class="play-holder">
+          <span class="wave-ring"></span>
+          <span class="wave-ring"></span>
+          <button class="play-circle" id="playBtn" title="Reproducir / Pausar">
+            <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="radioStream" preload="none">
+    <source src="https://mx.hdaudiostreaming.com/legionradio/stream" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const audio = document.getElementById("radioStream");
+    const playBtn = document.getElementById("playBtn");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const body = document.getElementById("playerBody");
+    const statusLabel = document.getElementById("statusLabel");
+    const volSlider = document.getElementById("volSlider");
+    const muteBtn = document.getElementById("muteBtn");
+    const volIcon = document.getElementById("volIcon");
+    const muteIcon = document.getElementById("muteIcon");
+
+    let isPlaying = false;
+    let lastVolume = 0.8;
+    audio.volume = 0.8;
+
+    function createClickWave(e) {
+      const wave = document.createElement("span");
+      wave.classList.add("click-wave");
+      const rect = playBtn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      wave.style.width = wave.style.height = size + "px";
+      wave.style.left = (e.clientX - rect.left - size / 2) + "px";
+      wave.style.top = (e.clientY - rect.top - size / 2) + "px";
+      playBtn.appendChild(wave);
+      setTimeout(() => wave.remove(), 600);
+    }
+
+    function syncVolume(val) {
+      volSlider.style.setProperty("--vol", (val * 100) + "%");
+      const muted = val === 0;
+      volIcon.style.display = muted ? "none" : "block";
+      muteIcon.style.display = muted ? "block" : "none";
+    }
+
+    playBtn.addEventListener("click", (e) => {
+      createClickWave(e);
+
+      if (!isPlaying) {
+        statusLabel.textContent = "CONECTANDO...";
+        audio.load();
+        audio.play().then(() => {
+          isPlaying = true;
+          body.classList.add("playing");
+          playIcon.style.display = "none";
+          pauseIcon.style.display = "block";
+          statusLabel.textContent = "ON AIR • EN VIVO";
+        }).catch(() => {
+          statusLabel.textContent = "ERROR DE SEÑAL";
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        body.classList.remove("playing");
+        playIcon.style.display = "block";
+        pauseIcon.style.display = "none";
+        statusLabel.textContent = "EN PAUSA";
+      }
+    });
+
+    volSlider.addEventListener("input", (e) => {
+      const val = parseFloat(e.target.value);
+      audio.volume = val;
+      if (val > 0) lastVolume = val;
+      syncVolume(val);
+    });
+
+    muteBtn.addEventListener("click", () => {
+      if (audio.volume > 0) {
+        lastVolume = audio.volume;
+        audio.volume = 0;
+        volSlider.value = 0;
+        syncVolume(0);
+      } else {
+        const restore = lastVolume > 0 ? lastVolume : 0.8;
+        audio.volume = restore;
+        volSlider.value = restore;
+        syncVolume(restore);
+      }
+    });
+
+    syncVolume(0.8);
+  </script>
+</body>
+</html>
+'></iframe>
     </div>
 
     <!-- Juego Bubble Shooter -->
@@ -180,38 +694,5 @@
       <iframe src="https://www.bubbleshooter.com/games/publish/bubble-shooter-levels/" allowfullscreen></iframe>
     </div>
   </div>
-
-  <script>
-    const audio = document.getElementById('radioAudio');
-    const playBtn = document.getElementById('playBtn');
-    const volSlider = document.getElementById('volSlider');
-    const statusText = document.getElementById('statusText');
-    const liveDot = document.getElementById('liveDot');
-
-    audio.volume = volSlider.value;
-
-    playBtn.addEventListener('click', () => {
-      if (audio.paused) {
-        statusText.textContent = 'Conectando...';
-        audio.play().then(() => {
-          playBtn.innerHTML = '&#10074;&#10074;';
-          statusText.textContent = 'En vivo';
-          liveDot.classList.add('active');
-        }).catch(() => {
-          statusText.textContent = 'Error al conectar stream';
-          liveDot.classList.remove('active');
-        });
-      } else {
-        audio.pause();
-        playBtn.innerHTML = '&#9658;';
-        statusText.textContent = 'Pausado';
-        liveDot.classList.remove('active');
-      }
-    });
-
-    volSlider.addEventListener('input', (e) => {
-      audio.volume = e.target.value;
-    });
-  </script>
 </body>
 </html>
