@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Radio & Bubble Shooter</title>
+  <title>Radio, Mapa & Bubble Shooter</title>
   <style>
     html, body {
       margin: 0;
@@ -28,9 +28,19 @@
       box-sizing: border-box;
     }
 
-    .radio-container {
-      width: 600px;
+    .widgets-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      width: 820px;
       max-width: 95vw;
+    }
+
+    .radio-container {
+      width: 560px;
+      max-width: 100%;
       min-height: 220px;
       background: rgba(0, 0, 0, 0.72);
       border-radius: 14px;
@@ -46,6 +56,21 @@
       border: none;
       border-radius: 10px;
       display: block;
+    }
+
+    .revolver-container {
+      width: 220px;
+      min-height: 220px;
+      background: rgba(0, 0, 0, 0.72);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+      overflow: hidden;
     }
 
     .game-container {
@@ -79,8 +104,14 @@
 </head>
 <body>
   <div class="frame-wrapper">
-    <div class="radio-container" id="radio-jgxyim8ouy">
-      <!-- Pega aquí el código HTML o <iframe> de tu radio (ID: jgxyim8ouy) -->
+    <div class="widgets-row">
+      <div class="radio-container" id="radio-jgxyim8ouy">
+        <!-- Pega aquí el <iframe> de tu reproductor HTML5 (ID: jgxyim8ouy) -->
+      </div>
+
+      <div class="revolver-container">
+        <script type="text/javascript" src="//rf.revolvermaps.com/0/0/8.js?i=5twqfltsc49&amp;m=0&amp;c=ff0000&amp;cr1=ffffff&amp;f=arial&amp;l=33" async="async"></script>
+      </div>
     </div>
 
     <div class="game-container">
