@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Radio, Mapa & Bubble Shooter</title>
+  <title>Legion Radio & Bubble Shooter</title>
   <style>
     html, body {
       margin: 0;
@@ -16,6 +16,7 @@
       background-repeat: no-repeat;
       background-attachment: fixed;
       font-family: Arial, sans-serif;
+      color: #ffffff;
       box-sizing: border-box;
     }
 
@@ -28,51 +29,96 @@
       box-sizing: border-box;
     }
 
-    .widgets-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
-      width: 820px;
+    /* Reproductor Legion Radio */
+    .radio-player {
+      width: 600px;
       max-width: 95vw;
-    }
-
-    .radio-container {
-      width: 560px;
-      max-width: 100%;
-      min-height: 220px;
-      background: rgba(0, 0, 0, 0.72);
-      border-radius: 14px;
-      padding: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-sizing: border-box;
-    }
-
-    .radio-container iframe {
-      width: 100%;
-      height: 220px;
-      border: none;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .revolver-container {
-      width: 220px;
-      min-height: 220px;
-      background: rgba(0, 0, 0, 0.72);
-      border-radius: 14px;
-      padding: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(12, 12, 18, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 16px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       box-sizing: border-box;
-      overflow: hidden;
     }
 
+    .radio-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ff1e38, #b80016);
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(255, 30, 56, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 20px rgba(255, 30, 56, 0.75);
+    }
+
+    .radio-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .radio-title {
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .radio-status {
+      font-size: 12px;
+      color: #cccccc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #666666;
+      display: inline-block;
+    }
+
+    .live-dot.active {
+      background: #00ff66;
+      box-shadow: 0 0 8px #00ff66;
+    }
+
+    .radio-volume {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .radio-volume input[type="range"] {
+      width: 100px;
+      accent-color: #ff1e38;
+      cursor: pointer;
+    }
+
+    /* Juego Bubble Shooter */
     .game-container {
       width: 820px;
       max-width: 95vw;
@@ -96,6 +142,10 @@
       .frame-wrapper {
         padding-top: 560px;
       }
+      .radio-player {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
       .game-container iframe {
         height: 450px;
       }
@@ -104,19 +154,64 @@
 </head>
 <body>
   <div class="frame-wrapper">
-    <div class="widgets-row">
-      <div class="radio-container" id="radio-jgxyim8ouy">
-        <!-- Pega aquí el <iframe> de tu reproductor HTML5 (ID: jgxyim8ouy) -->
+    <!-- Reproductor HTML5 conectado directo al stream -->
+    <div class="radio-player">
+      <div class="radio-left">
+        <button class="play-btn" id="playBtn" title="Play / Pausa">&#9658;</button>
+        <div class="radio-info">
+          <div class="radio-title">LEGION RADIO</div>
+          <div class="radio-status">
+            <span class="live-dot" id="liveDot"></span>
+            <span id="statusText">Listo para reproducir</span>
+          </div>
+        </div>
       </div>
 
-      <div class="revolver-container">
-        <script type="text/javascript" src="//rf.revolvermaps.com/0/0/8.js?i=5twqfltsc49&amp;m=0&amp;c=ff0000&amp;cr1=ffffff&amp;f=arial&amp;l=33" async="async"></script>
+      <div class="radio-volume">
+        <span>&#128266;</span>
+        <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.8">
       </div>
+
+      <audio id="radioAudio" preload="none" src="https://mx.hdaudiostreaming.com/legionradio/stream"></audio>
     </div>
 
+    <!-- Juego Bubble Shooter -->
     <div class="game-container">
       <iframe src="https://www.bubbleshooter.com/games/publish/bubble-shooter-levels/" allowfullscreen></iframe>
     </div>
   </div>
+
+  <script>
+    const audio = document.getElementById('radioAudio');
+    const playBtn = document.getElementById('playBtn');
+    const volSlider = document.getElementById('volSlider');
+    const statusText = document.getElementById('statusText');
+    const liveDot = document.getElementById('liveDot');
+
+    audio.volume = volSlider.value;
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        statusText.textContent = 'Conectando...';
+        audio.play().then(() => {
+          playBtn.innerHTML = '&#10074;&#10074;';
+          statusText.textContent = 'En vivo';
+          liveDot.classList.add('active');
+        }).catch(() => {
+          statusText.textContent = 'Error al conectar stream';
+          liveDot.classList.remove('active');
+        });
+      } else {
+        audio.pause();
+        playBtn.innerHTML = '&#9658;';
+        statusText.textContent = 'Pausado';
+        liveDot.classList.remove('active');
+      }
+    });
+
+    volSlider.addEventListener('input', (e) => {
+      audio.volume = e.target.value;
+    });
+  </script>
 </body>
 </html>
