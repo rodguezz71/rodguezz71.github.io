@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Legion Radior</title>
+  <title>Legion Radio</title>
   <style>
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-behavior: smooth;
       background-image: url('https://xatimg.com/image/UZMG6ghhHi1h.jpg');
       background-size: cover;
       background-position: center top;
@@ -24,8 +27,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
-      padding: 810px 16px 40px 16px;
+      gap: 28px;
+      padding: 660px 16px 120px 16px;
       box-sizing: border-box;
     }
 
@@ -35,6 +38,8 @@
       align-items: center;
       width: 100%;
       max-width: 480px;
+      position: relative;
+      z-index: 5;
     }
 
     /* Juego Bubble Shooter */
@@ -47,6 +52,8 @@
       box-shadow: 0 14px 38px rgba(0, 0, 0, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.15);
       box-sizing: border-box;
+      position: relative;
+      z-index: 5;
     }
 
     .game-container iframe {
@@ -59,7 +66,7 @@
 
     @media (max-width: 768px) {
       .frame-wrapper {
-        padding-top: 750px;
+        padding: 600px 12px 100px 12px;
       }
       .game-container iframe {
         height: 450px;
@@ -118,7 +125,6 @@
                 0 0 36px rgba(225, 29, 72, 0.35);
   }
 
-  /* ================= SECCIÓN SUPERIOR: IMAGEN CON EFECTOS ================= */
   .hero-section {
     position: relative;
     width: 100%;
@@ -137,7 +143,6 @@
     transform-origin: center center;
   }
 
-  /* Movimiento continuo y pulso al ritmo al reproducir */
   .playing .hero-img {
     animation: heroBeat 2.2s infinite ease-in-out, heroFloat 7s infinite ease-in-out;
     filter: contrast(1.06) saturate(1.14) brightness(1.03);
@@ -154,7 +159,6 @@
     66% { transform: translateY(2px) rotate(-0.4deg); }
   }
 
-  /* Halo rojo pulsante sobre la imagen */
   .hero-glow {
     position: absolute;
     inset: 0;
@@ -175,7 +179,6 @@
     50% { opacity: 0.95; }
   }
 
-  /* Destello diagonal periódico sobre la imagen */
   .hero-sheen {
     position: absolute;
     top: -50%;
@@ -201,7 +204,6 @@
     45%, 100% { left: 150%; }
   }
 
-  /* Degradado inferior para fundir la imagen con el reproductor */
   .hero-fade {
     position: absolute;
     bottom: 0;
@@ -212,7 +214,6 @@
     pointer-events: none;
   }
 
-  /* ================= SECCIÓN INFERIOR: REPRODUCTOR ================= */
   .player-bar {
     position: relative;
     width: 100%;
@@ -348,7 +349,6 @@
     text-overflow: ellipsis;
   }
 
-  /* Controles derechos */
   .right-group {
     display: flex;
     align-items: center;
@@ -450,7 +450,6 @@
     cursor: pointer;
   }
 
-  /* Botón Play */
   .play-holder {
     position: relative;
     width: 54px;
@@ -533,7 +532,6 @@
 <body id="playerBody">
 
   <div class="widget-container">
-    <!-- Imagen principal arriba -->
     <div class="hero-section">
       <img class="hero-img" src="https://xatimg.com/image/22X5b81kbXt2.jpg" alt="LEGION RADIO">
       <div class="hero-glow"></div>
@@ -541,7 +539,6 @@
       <div class="hero-fade"></div>
     </div>
 
-    <!-- Barra del reproductor abajo -->
     <div class="player-bar">
       <div class="left-group">
         <div class="mini-avatar-wrap">
