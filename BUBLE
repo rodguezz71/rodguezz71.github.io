@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      margin: 0;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 650px; /* Ajusta este valor para bajarlo justo debajo del chat */
+    }
+    iframe {
+      width: 800px;
+      height: 600px;
+      border: none;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <iframe src="https://www.bubbleshooter.com/games/publish/bubble-shooter-levels/" allowfullscreen></iframe>
+</body>
+</html>
