@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chokokutai&family=Lilita+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         html, body {
             width: 100%;
@@ -108,9 +108,11 @@
             z-index: 20;
             pointer-events: none;
             overflow: hidden;
-            background: rgba(5, 8, 15, 0.55);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background:
+                linear-gradient(180deg, rgba(5, 8, 15, 0.28) 0%, rgba(5, 8, 15, 0.42) 100%),
+                url('https://xatimg.com/image/W2mpYszjecYr.png') center center / cover no-repeat;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             border-top: 2px solid rgba(251, 191, 36, 0.55);
             border-bottom: 2px solid rgba(251, 191, 36, 0.55);
             border-left: none;
@@ -381,7 +383,7 @@
 <head>
 <meta charset="UTF-8">
 <style>
-  * {
+  *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
