@@ -28,7 +28,7 @@
         .scene {
             position: relative;
             width: 100%;
-            min-height: 1720px;
+            min-height: 100vh;
             overflow-x: hidden;
         }
 
@@ -230,54 +230,55 @@
             transform: rotate(180deg);
         }
 
-        /* ── Juego debajo del panel central y sobre el fondo/xatbox al bajar ───── */
+        /* ── Juego a la izquierda, misma altura que .chat-backdrop y se oculta hacia el centro ───── */
         .game-container {
-            position: relative;
-            margin: 660px auto 60px auto;
-            left: 0.25%;
-            width: 820px;
-            max-width: calc(100vw - 40px);
+            position: fixed;
+            top: 112px;
+            right: calc(50% - 0.25% + 364px + 12px);
+            width: 440px;
+            height: 486px;
+            max-width: calc(50vw - 380px);
             background: rgba(11, 13, 18, 0.95);
             border-radius: 16px;
-            padding: 12px;
+            padding: 10px;
             box-shadow: 0 18px 46px rgba(0, 0, 0, 0.9);
             border: 1px solid rgba(255, 255, 255, 0.18);
-            z-index: 9999;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+            z-index: 19;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
         }
 
+        /* Se desliza hacia la derecha, metiéndose detrás del recuadro central */
         .game-container.is-hidden {
-            position: fixed;
-            margin: 0;
-            left: 50.25%;
-            top: auto;
-            bottom: 0;
-            transform: translate(-50%, 100%);
-            z-index: 9999;
+            transform: translateX(calc(100% + 14px));
+            pointer-events: none;
         }
 
         .game-drawer-tab {
             position: absolute;
-            top: -34px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 150px;
-            height: 34px;
+            left: -34px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 112px;
             border: 1px solid rgba(251, 191, 36, 0.35);
-            border-bottom: none;
-            border-radius: 14px 14px 0 0;
+            border-right: none;
+            border-radius: 14px 0 0 14px;
             background: linear-gradient(180deg, rgba(26, 29, 41, 0.96) 0%, rgba(13, 15, 21, 0.98) 100%);
             color: #fbbf24;
             cursor: pointer;
+            pointer-events: auto;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.65);
+            gap: 6px;
+            box-shadow: -8px 0 20px rgba(0, 0, 0, 0.65);
             backdrop-filter: blur(8px);
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
             transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
@@ -286,6 +287,11 @@
             background: linear-gradient(180deg, rgba(251, 191, 36, 0.28) 0%, rgba(15, 17, 24, 0.98) 100%);
             border-color: rgba(251, 191, 36, 0.7);
             color: #ffffff;
+        }
+
+        .game-drawer-tab span {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
         }
 
         .game-drawer-tab svg {
@@ -302,7 +308,8 @@
         .game-frame-wrap {
             position: relative;
             width: 100%;
-            height: 600px;
+            flex: 1;
+            min-height: 0;
             border-radius: 12px;
             overflow: hidden;
             background: #090b10;
@@ -316,14 +323,15 @@
         }
 
         .game-fallback {
-            margin-top: 10px;
+            margin-top: 8px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            font-size: 12px;
+            gap: 8px;
+            font-size: 11px;
             color: #cbd5e1;
-            padding: 6px 4px 2px 4px;
+            padding: 2px 2px 0 2px;
+            flex-shrink: 0;
         }
 
         .game-fallback a {
@@ -361,6 +369,29 @@
 
         <div class="logo-tabs">
             <div class="logo-text"><span class="letter" style="animation-delay:0s">L</span><span class="letter" style="animation-delay:0.15s">E</span><span class="letter" style="animation-delay:0.3s">G</span><span class="letter" style="animation-delay:0.45s">I</span><span class="letter" style="animation-delay:0.6s">O</span><span class="letter" style="animation-delay:0.75s">N</span></div>
+        </div>
+
+        <div class="game-container" id="gameContainer">
+            <button type="button" class="game-drawer-tab" id="gameToggleBtn" aria-expanded="true" title="Mostrar / Ocultar juego">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 6l6 6-6 6V6z"/>
+                </svg>
+                <span id="gameToggleLabel">OCULTAR</span>
+            </button>
+
+            <div class="game-frame-wrap">
+                <iframe
+                    src="https://cdn.bubbleshooter.net/games/bubble-shooter/"
+                    allow="autoplay; fullscreen; gamepad"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div class="game-fallback">
+                <span>¿No carga dentro del recuadro?</span>
+                <a href="https://cdn.bubbleshooter.net/games/bubble-shooter/" target="_blank" rel="noopener noreferrer">
+                    Abrir en pestaña nueva ↗
+                </a>
+            </div>
         </div>
 
         <div class="radio-box" id="radioBox">
@@ -980,29 +1011,6 @@
 </html>
 '></iframe>
         </div>
-
-        <div class="game-container is-hidden" id="gameContainer">
-            <button type="button" class="game-drawer-tab" id="gameToggleBtn" aria-expanded="false" title="Mostrar / Ocultar juego">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-                </svg>
-                <span id="gameToggleLabel">JUEGO</span>
-            </button>
-
-            <div class="game-frame-wrap">
-                <iframe
-                    src="https://cdn.bubbleshooter.net/games/bubble-shooter/"
-                    allow="autoplay; fullscreen; gamepad"
-                    allowfullscreen>
-                </iframe>
-            </div>
-            <div class="game-fallback">
-                <span>¿No carga dentro del recuadro? El sitio externo o tu plataforma puede bloquear iframes.</span>
-                <a href="https://cdn.bubbleshooter.net/games/bubble-shooter/" target="_blank" rel="noopener noreferrer">
-                    Abrir juego en pestaña nueva ↗
-                </a>
-            </div>
-        </div>
     </div>
 
     <script>
@@ -1024,10 +1032,7 @@
             gameToggleBtn.addEventListener("click", () => {
                 const hidden = gameContainer.classList.toggle("is-hidden");
                 gameToggleBtn.setAttribute("aria-expanded", String(!hidden));
-                gameToggleLabel.textContent = hidden ? "JUEGO" : "OCULTAR JUEGO";
-                if (!hidden) {
-                    gameContainer.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
+                gameToggleLabel.textContent = hidden ? "JUEGO" : "OCULTAR";
             });
         })();
 
