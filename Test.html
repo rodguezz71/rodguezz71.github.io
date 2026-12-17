@@ -28,7 +28,7 @@
         .scene {
             position: relative;
             width: 100%;
-            min-height: 1569px;
+            min-height: 1560px;
             overflow: hidden;
         }
 
@@ -96,10 +96,10 @@
             50%      { transform: translateX(180px); }
         }
 
-        /* ── Chat backdrop (bajado 50 mm / ~189px) ───────────────────────── */
+        /* ── Chat backdrop (bajado 5 mm / ~19px desde 93px) ─────────────── */
         .chat-backdrop {
             position: absolute;
-            top: 282px;
+            top: 112px;
             left: 50.25%;
             transform: translateX(-50%);
             width: 728px;
@@ -134,7 +134,7 @@
         .logo-tabs {
             position: absolute;
             right: calc(50.25% - 189px + 10px);
-            top: 638px;
+            top: 468px;
             transform: translateY(-50%);
             z-index: 21;
             text-align: right;
@@ -230,8 +230,8 @@
         /* ── Juego debajo de la caja central (~8cm / 300px) ───── */
         .game-container {
             position: absolute;
-            /* Caja central: top 282px + height 486px = 768px + ~8cm (300px) = 1068px */
-            top: 1068px;
+            /* Caja central: top 112px + height 486px = 598px + ~8cm (300px) = 898px */
+            top: 898px;
             left: 50.25%;
             transform: translateX(-50%);
             width: 820px;
