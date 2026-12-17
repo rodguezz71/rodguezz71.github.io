@@ -28,7 +28,7 @@
         .scene {
             position: relative;
             width: 100%;
-            min-height: 1420px;
+            min-height: 1560px;
             overflow: hidden;
         }
 
@@ -231,7 +231,7 @@
         /* ── Juego oculto por defecto y desplazado debajo del panel central al abrir ───── */
         .game-container {
             position: absolute;
-            top: 630px;
+            top: 660px;
             left: 50.25%;
             transform: translateX(-50%) translateY(0);
             width: 820px;
@@ -1021,9 +1021,6 @@
                 const hidden = gameContainer.classList.toggle("is-hidden");
                 gameToggleBtn.setAttribute("aria-expanded", String(!hidden));
                 gameToggleLabel.textContent = hidden ? "JUEGO" : "OCULTAR JUEGO";
-                if (!hidden) {
-                    gameContainer.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
             });
         })();
 
