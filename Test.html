@@ -235,7 +235,7 @@
             position: fixed;
             top: 112px;
             right: calc(50% - 0.25% + 364px + 12px);
-            width: 440px;
+            width: calc(440px + 10mm);
             height: 486px;
             max-width: calc(50vw - 380px);
             background: rgba(11, 13, 18, 0.95);
@@ -371,12 +371,12 @@
             <div class="logo-text"><span class="letter" style="animation-delay:0s">L</span><span class="letter" style="animation-delay:0.15s">E</span><span class="letter" style="animation-delay:0.3s">G</span><span class="letter" style="animation-delay:0.45s">I</span><span class="letter" style="animation-delay:0.6s">O</span><span class="letter" style="animation-delay:0.75s">N</span></div>
         </div>
 
-        <div class="game-container" id="gameContainer">
-            <button type="button" class="game-drawer-tab" id="gameToggleBtn" aria-expanded="true" title="Mostrar / Ocultar juego">
+        <div class="game-container is-hidden" id="gameContainer">
+            <button type="button" class="game-drawer-tab" id="gameToggleBtn" aria-expanded="false" title="Mostrar / Ocultar juego">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M9 6l6 6-6 6V6z"/>
                 </svg>
-                <span id="gameToggleLabel">OCULTAR</span>
+                <span id="gameToggleLabel">JUEGO</span>
             </button>
 
             <div class="game-frame-wrap">
