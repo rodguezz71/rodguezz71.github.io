@@ -227,15 +227,14 @@
             transform: rotate(180deg);
         }
 
-        /* ── Juego debajo de la caja central (~8cm / 300px) ───── */
+        /* ── Juego fijo en pantalla sin moverse al scrollear ───── */
         .game-container {
-            position: absolute;
-            /* Caja central: top 112px + height 486px = 598px + ~8cm (300px) = 898px */
+            position: fixed;
             top: 898px;
             left: 50.25%;
             transform: translateX(-50%);
             width: 820px;
-            max-width: 95vw;
+            max-width: 820px;
             background: rgba(11, 13, 18, 0.85);
             border-radius: 16px;
             padding: 12px;
@@ -246,7 +245,7 @@
 
         .game-frame-wrap {
             position: relative;
-            width: 100%;
+            width: 796px;
             height: 600px;
             border-radius: 12px;
             overflow: hidden;
@@ -291,16 +290,6 @@
         @media (min-aspect-ratio: 10/9) and (max-aspect-ratio: 16/10) {
             .fog { display: none !important; }
             .logo-tabs .logo-text .letter { animation: none !important; }
-        }
-
-        @media (max-width: 768px) {
-            .game-frame-wrap {
-                height: 450px;
-            }
-            .game-fallback {
-                flex-direction: column;
-                align-items: flex-start;
-            }
         }
 
         .paused, .paused *, .paused::before, .paused::after, .paused *::before, .paused *::after { animation-play-state: paused !important; }
