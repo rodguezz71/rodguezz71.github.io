@@ -228,9 +228,9 @@
             transform: rotate(180deg);
         }
 
-        /* ── Juego fijo en pantalla sin moverse al scrollear ───── */
+        /* ── Juego con scroll y pestaña ocultar (oculto por defecto) ───── */
         .game-container {
-            position: fixed;
+            position: absolute;
             top: 898px;
             left: 50.25%;
             transform: translateX(-50%);
@@ -241,7 +241,58 @@
             padding: 12px;
             box-shadow: 0 14px 38px rgba(0, 0, 0, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            z-index: 22;
+            z-index: 25;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+
+        .game-container.is-hidden {
+            position: fixed;
+            top: auto;
+            bottom: 0;
+            transform: translate(-50%, 100%);
+        }
+
+        .game-drawer-tab {
+            position: absolute;
+            top: -34px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 34px;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-bottom: none;
+            border-radius: 14px 14px 0 0;
+            background: linear-gradient(180deg, rgba(26, 29, 41, 0.96) 0%, rgba(13, 15, 21, 0.98) 100%);
+            color: #fbbf24;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .game-drawer-tab:hover {
+            background: linear-gradient(180deg, rgba(251, 191, 36, 0.28) 0%, rgba(15, 17, 24, 0.98) 100%);
+            border-color: rgba(251, 191, 36, 0.7);
+            color: #ffffff;
+        }
+
+        .game-drawer-tab svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .game-container.is-hidden .game-drawer-tab svg {
+            transform: rotate(180deg);
         }
 
         .game-frame-wrap {
@@ -926,7 +977,14 @@
 '></iframe>
         </div>
 
-        <div class="game-container">
+        <div class="game-container is-hidden" id="gameContainer">
+            <button type="button" class="game-drawer-tab" id="gameToggleBtn" aria-expanded="false" title="Mostrar / Ocultar juego">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                </svg>
+                <span id="gameToggleLabel">JUEGO</span>
+            </button>
+
             <div class="game-frame-wrap">
                 <iframe
                     src="https://cdn.bubbleshooter.net/games/bubble-shooter/"
@@ -953,6 +1011,19 @@
                 const hidden = radioBox.classList.toggle("is-hidden");
                 radioToggleBtn.setAttribute("aria-expanded", String(!hidden));
                 radioToggleLabel.textContent = hidden ? "RADIO" : "OCULTAR";
+            });
+
+            const gameContainer = document.getElementById("gameContainer");
+            const gameToggleBtn = document.getElementById("gameToggleBtn");
+            const gameToggleLabel = document.getElementById("gameToggleLabel");
+
+            gameToggleBtn.addEventListener("click", () => {
+                const hidden = gameContainer.classList.toggle("is-hidden");
+                gameToggleBtn.setAttribute("aria-expanded", String(!hidden));
+                gameToggleLabel.textContent = hidden ? "JUEGO" : "OCULTAR JUEGO";
+                if (!hidden) {
+                    gameContainer.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
             });
         })();
 
