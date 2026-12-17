@@ -34,7 +34,7 @@
 
         /* ── Fog layers (floating clouds) ─────── */
         .fog {
-            position: absolute;
+            position: fixed;
             pointer-events: none;
             filter: blur(30px);
         }
@@ -96,9 +96,9 @@
             50%      { transform: translateX(180px); }
         }
 
-        /* ── Chat backdrop (bajado 5 mm / ~19px desde 93px) ─────────────── */
+        /* ── Chat backdrop fijo (no se mueve al scrollear) ──── */
         .chat-backdrop {
-            position: absolute;
+            position: fixed;
             top: 112px;
             left: 50.25%;
             transform: translateX(-50%);
@@ -118,7 +118,7 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(251, 191, 36, 0.08);
         }
 
-        /* ── Logo secondary (Texto central) ───── */
+        /* ── Logo secondary (Texto central fijo) ───── */
         .logo-text {
             font-family: 'Raleway', sans-serif;
             font-size: clamp(32px, 6vw, 80px);
@@ -132,12 +132,13 @@
         }
 
         .logo-tabs {
-            position: absolute;
+            position: fixed;
             right: calc(50.25% - 189px + 10px);
             top: 468px;
             transform: translateY(-50%);
             z-index: 21;
             text-align: right;
+            pointer-events: none;
         }
 
         .logo-tabs .logo-text {
