@@ -104,7 +104,7 @@
       transform: rotate(180deg);
     }
 
-    /* Contenedor principal debajo del chat (subido 3 cm / ~114px) */
+    /* Contenedor principal debajo del chat (posición conservada) */
     .frame-wrapper {
       display: flex;
       flex-direction: column;
@@ -213,7 +213,7 @@
 <head>
 <meta charset="UTF-8">
 <style>
-  * {
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -815,14 +815,14 @@
     <div class="game-container">
       <div class="game-frame-wrap">
         <iframe 
-          src="https://www.bubbleshooter.net/games/bubble-shooter-pop-now/" 
+          src="https://cdn.bubbleshooter.net/games/bubble-shooter/" 
           allow="autoplay; fullscreen; gamepad"
           allowfullscreen>
         </iframe>
       </div>
       <div class="game-fallback">
         <span>¿No carga dentro del recuadro? El sitio externo o tu plataforma puede bloquear iframes.</span>
-        <a href="https://www.bubbleshooter.net/games/bubble-shooter-pop-now/" target="_blank" rel="noopener noreferrer">
+        <a href="https://cdn.bubbleshooter.net/games/bubble-shooter/" target="_blank" rel="noopener noreferrer">
           Abrir juego en pestaña nueva ↗
         </a>
       </div>
